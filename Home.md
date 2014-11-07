@@ -1,2 +1,2 @@
-Welcome to the raspberrypi linux wiki!
-* [[Device Tree|Device Tree port]]
+Welcome to the Cirrus Logic Raspberry PI linux wiki!
+
