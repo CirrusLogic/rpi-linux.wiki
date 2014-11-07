@@ -1,6 +1,5 @@
-Welcome to the Cirrus Logic Raspberry PI linux wiki!
+![Cirrus Logic Logo](http://logonoid.com/images/cirrus-logic-logo.png)
 
-![Raspberry PI Logo](http://en.wikipedia.org/wiki/File:Raspberry_Pi_Logo.svg)
+# Welcome to the Cirrus Logic Raspberry PI linux wiki!
 
-![Cirrus Logic Logo](https://github.com/CirrusLogic/rpi-linux.wiki/pictures/CRUS_500px.png)
 
