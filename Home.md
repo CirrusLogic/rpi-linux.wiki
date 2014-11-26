@@ -1,3 +1,3 @@
-# Welcome to the Cirrus Logic Raspberry PI linux wiki!
+# Welcome to the Cirrus Logic Raspberry PI linux wiki
 
 
