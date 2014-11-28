@@ -1,4 +1,4 @@
-![Cirrus Logic Logo](/logos/Cirrus_Logic_286.png)
+![Cirrus Logic Logo](https://github.com/CirrusLogic/wiki-content/blob/master/logos/Cirrus%20Logic%20286.png)
 
 # Building the code for the Element 14 Wolfson audio card
 
