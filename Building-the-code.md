@@ -3,7 +3,6 @@
 # Building the code for the Element 14 Wolfson audio card
 
 Last updated : Friday, 28 November 2014
-Modified by : @wm-frankb
 
 This tutorial shows how to build a Raspberry PI kernel and install it on to 
 your device. This tutorial assumes that you are building on a Linux
