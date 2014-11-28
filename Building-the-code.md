@@ -4,10 +4,7 @@
 
 Last updated : Friday, 28 November 2014
 
-This tutorial shows how to build a Raspberry PI kernel and install it on to 
-your device. This tutorial assumes that you are building on a Linux
-machine as building on the Raspberry PI nativily is very slow. It also
-assumes that you have a working build environment.
+This tutorial shows how to build a Raspberry PI kernel and install it on to your device. This tutorial assumes that you are building on a Linux machine as building on the Raspberry PI nativily is very slow. It also assumes that you have a working build environment.
 
 Note: This has been tested with the lastest updates to Raspian as of the time of writing.
 Download Raspian from [here](http://www.raspberrypi.org/downloads/).
