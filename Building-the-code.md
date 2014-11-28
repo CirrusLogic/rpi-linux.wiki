@@ -4,7 +4,7 @@
 
 Last updated : Friday, 28 November 2014
 
-This tutorial shows how to build a Raspberry PI kernel and install it on to your device. This tutorial assumes that you are building on a Linux machine as building on the Raspberry PI nativily is very slow. It also assumes that you have a working build environment.
+This tutorial shows how to build a Raspberry PI kernel and install it on to your device. This tutorial assumes that you are building on a Linux machine as building on the Raspberry PI nativily is very slow.
 
 Note: This has been tested with the lastest updates to Raspian as of the time of writing.
 Download Raspian from [here](http://www.raspberrypi.org/downloads/).
@@ -24,7 +24,7 @@ git clone https://github.com/raspberrypi/tools
 export CCPREFIX=/home/<user>/raspberrypi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-
 ${CCPREFIX}gcc -v
 ```
-Note : Change <user> to your username
+Note : Change **<user>** to your username
 
 3) Download the Cirrus Raspberry PI kernel
 ```
@@ -42,6 +42,8 @@ scp pi@<ip-addr>:/proc/config.gz .
 gunzip -c config.gz > . config
 ```
 
+Note : Change **<ip-addr>** to the ip-address of your Raspberry PI.
+
 5) Create a .config file based on your Raspberry PI config downloaded in the previous step.
 Note : If you have a really old kernel you may get asked a lot of config questions.
 ```
@@ -52,7 +54,7 @@ ARCH=arm CROSS_COMPLILE=${CCPREFIX} make oldconfig
 ARCH=arm CROSS_COMPILE=${CCPREFIX} make -j <num-cores>
 ARCH=arm CROSS_COMPILE=${CCPREFIX} INSTALL_MOD_PATH=../modules make modules_install
 ```
-Note : Where <num-processors> are the number of processor cores dedicated to the build
+Note : Where **<num-cores>** is the number of processor cores dedicated to the build
 
 7) Upload the new kernel and modules to the Raspberry PI
 ```
