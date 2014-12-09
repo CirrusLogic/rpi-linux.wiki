@@ -1,6 +1,6 @@
 ![Cirrus Logic Logo](https://github.com/CirrusLogic/wiki-content/blob/master/logos/Cirrus%20Logic%20286.png)
 
-# Building the code for the Element 14 Wolfson audio card
+# Building the code for the Element 14 Cirrus and Wolfson audio card
 
 Last updated : Friday, 28 November 2014
 
@@ -73,7 +73,16 @@ sudo mv /tmp/kernel.img /boot/
 sudo tar xzf /tmp/modules.tgz
 rm /tmp/modules.tgz
 ```
-9) Blacklist modules. There are certain modules that cause errors and warnings that should be blacklisted.
+9) Add the Wolfson audio card module.
+```
+sudo nano /etc/modules 
+```
+Add the following lines to the file
+```
+snd-soc-rpi-wsp
+```
+
+10) Blacklist modules. There are certain modules that cause errors and warnings that should be blacklisted.
 Connect to the Raspberry PI over SSH and do the following:
 ```
 sudo nano /etc/modprobe.d/raspi-blacklist.conf
@@ -84,10 +93,10 @@ blacklist snd_soc_pcm512x
 softdep arizona-spi pre: arizona-ldo1
 ```
 
-10) Restart the Raspberry PI
+11) Restart the Raspberry PI
 sudo shutdown -r now
 
-11) When the Raspberry PI reboots connect over SSH and run:
+12) When the Raspberry PI reboots connect over SSH and run:
 ```
 uname -a
 ```
