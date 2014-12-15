@@ -2,7 +2,7 @@
 
 # Building the code for the Element 14 Cirrus and Wolfson audio card
 
-Last updated : Friday, 28 November 2014
+Last updated : Monday, 15 December 2014
 
 This tutorial shows how to build a Raspberry PI kernel and install it on to your device. This tutorial assumes that you are building on a Linux machine as building on the Raspberry PI nativily is very slow.
 
@@ -39,16 +39,51 @@ cd rpi-linux
 4) Copy the config file from your Raspberry PI. This assumes your Raspberry PI is connected to the network and your know the ip address.
 ```
 scp pi@<ip-addr>:/proc/config.gz .
-gunzip -c config.gz > . config
+gunzip -c config.gz > .config
 ```
 
 Note : Change ```<ip-addr>``` to the ip-address of your Raspberry PI.
 
 5) Create a .config file based on your Raspberry PI config downloaded in the previous step.
-Note : If you have a really old kernel you may get asked a lot of config questions.
+
+Edit .config and do the following:
+
+Search for CONFIG_REGMAP_ and add the following line
+```
+CONFIG_REGMAP_IRQ=y
+```
+Search for CONFIG_MFD_CORE and change to
+``
+CONFIG_MFD_CORE=y
+
+```
+Add
+```
+CONFIG_MFD_ARIZONA=y
+CONFIG_MFD_ARIZONA_I2C=m
+CONFIG_MFD_ARIZONA_SPI=m
+CONFIG_MFD_WM5102=y
+
+```
+
+Search for CONFIG_REGULATOR and change to
+```
+CONFIG_REGULATOR=y
+CONFIG_REGULATOR_FIXED_VOLTAGE=m
+CONFIG_REGULATOR_ARIZONA=m
+```
+Search for CONFIG_SND_BCM2708_SOC and add
+```
+CONFIG_SND_BCM2708_SOC_RPI_CODEC_WSP=m
+CONFIG_SND_SOC_ARIZONA=m
+CONFIG_SND_SOC_WM_ADSP=m
+CONFIG_SND_SOC_WM5102=m
+CONFIG_SND_SOC_WM8804=m
 ```
 ARCH=arm CROSS_COMPLILE=${CCPREFIX} make oldconfig
 ```
+You could be asked a lot of questions but you can answer the default to all of these.
+
 6) Build the kernel and kernel modules
 ```
 ARCH=arm CROSS_COMPILE=${CCPREFIX} make -j <num-cores>
@@ -79,6 +114,7 @@ sudo nano /etc/modules
 ```
 Add the following lines to the file
 ```
+#snd-bcm2835
 snd-soc-rpi-wsp
 ```
 
@@ -89,12 +125,17 @@ sudo nano /etc/modprobe.d/raspi-blacklist.conf
 ```
 Add the following lines to the file
 ```
-blacklist snd_soc_pcm512x
-softdep arizona-spi pre: arizona-ldo1
+#blacklist spi-bcm2708
+#blacklist i2c-bcm2708
+blacklist snd-soc-pcm512x
+#blacklist snd-soc-wm8804
+softdep arizona-spi pre: arizona-ld
 ```
 
 11) Restart the Raspberry PI
+'''
 sudo shutdown -r now
+'''
 
 12) When the Raspberry PI reboots connect over SSH and run:
 ```
