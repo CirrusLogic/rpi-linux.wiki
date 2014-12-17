@@ -44,43 +44,10 @@ gunzip -c config.gz > .config
 
 Note : Change ```<ip-addr>``` to the ip-address of your Raspberry PI.
 
-5) Create a .config file based on your Raspberry PI config downloaded in the previous step.
-
-Edit .config and do the following:
-
-Search for CONFIG_REGMAP_ and add the following line
-```
-CONFIG_REGMAP_IRQ=y
-```
-Search for CONFIG_MFD_CORE and change to
-``
-CONFIG_MFD_CORE=y
+5) Create a .config file that includes the audio card code.
 
 ```
-Add
-```
-CONFIG_MFD_ARIZONA=y
-CONFIG_MFD_ARIZONA_I2C=m
-CONFIG_MFD_ARIZONA_SPI=m
-CONFIG_MFD_WM5102=y
-
-```
-
-Search for CONFIG_REGULATOR and change to
-```
-CONFIG_REGULATOR=y
-CONFIG_REGULATOR_FIXED_VOLTAGE=m
-CONFIG_REGULATOR_ARIZONA=m
-```
-Search for CONFIG_SND_BCM2708_SOC and add
-```
-CONFIG_SND_BCM2708_SOC_RPI_CODEC_WSP=m
-CONFIG_SND_SOC_ARIZONA=m
-CONFIG_SND_SOC_WM_ADSP=m
-CONFIG_SND_SOC_WM5102=m
-CONFIG_SND_SOC_WM8804=m
-```
-ARCH=arm CROSS_COMPLILE=${CCPREFIX} make oldconfig
+make ARCH=arm bcmrpi_defconfig
 ```
 You could be asked a lot of questions but you can answer the default to all of these.
 
