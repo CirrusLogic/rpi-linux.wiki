@@ -2,7 +2,7 @@
 
 # Building the code for the Element 14 Cirrus and Wolfson audio card
 
-Last updated : Monday, 15 December 2014
+Last updated : Wednesday, 17 December 2014
 
 This tutorial shows how to build a Raspberry PI kernel and install it on to your device. This tutorial assumes that you are building on a Linux machine as building on the Raspberry PI nativily is very slow.
 
@@ -77,7 +77,7 @@ rm /tmp/modules.tgz
 ```
 9) Add the Wolfson audio card module.
 ```
-sudo nano /etc/modules 
+sudo nano /etc/modules
 ```
 Add the following lines to the file
 ```
