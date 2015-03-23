@@ -58,7 +58,7 @@ You could be asked a lot of questions but you can answer the default to all of t
 5) Build the kernel and kernel modules
 ```
 ARCH=arm CROSS_COMPILE=${CCPREFIX} make -j <num-cores>
-ARCH=arm CROSS_COMPILE=${CCPREFIX} INSTALL_MOD_PATH=../modules make modules_install
+ARCH=arm CROSS_COMPILE=${CCPREFIX} INSTALL_MOD_PATH=./modules make modules_install
 ```
 Note : Where ```<num-cores>``` is the number of processor cores dedicated to the build
 
@@ -101,7 +101,7 @@ Note : create ```raspi-blacklist.conf``` if it is not existed
 
 Add the following lines to the file
 ```
-softdep arizona-spi pre: arizona-ld
+softdep arizona-spi pre: arizona-ldo1
 softdep spi-bcm2708 pre: fixed
 ```
 
