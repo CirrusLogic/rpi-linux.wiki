@@ -120,7 +120,7 @@ uname -a
 ```
 This will display the new kernel version.
 
-12) Check the audio card has been enabled succesfully
+12) Check the audio card has been enabled successfully
 ```
 aplay -l
 ```
