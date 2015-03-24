@@ -65,7 +65,6 @@ ARCH=arm CROSS_COMPILE=${CCPREFIX} make -j <num-cores>
 ARCH=arm CROSS_COMPILE=${CCPREFIX} INSTALL_MOD_PATH=./modules make modules_install
 ```
 Note : Where ```<num-cores>``` is the number of processor cores dedicated to the build
-Note : Both the kernel.img and kernel7.img images can be copied to the same SD card if you want to use the same card on both the Pi 1 and Pi 2 boards.
 
 6) Upload the new kernel, modules and dtb file to the Raspberry Pi
 ```
@@ -78,6 +77,7 @@ scp modules.tgz pi@<ip-addr>:/tmp
 scp ~/code/rpi-linux/arch/arm/boot/dts/rpi-cirrus-wm5102-overlay.dtb pi@<ip-addr>:/tmp
 ```
 Note : Where ```<kernel_img>``` is ```kernel.img``` for bcm2708, ```kernel7.img``` for bcm2709
+Note : Both the kernel.img and kernel7.img images can be copied to the same SD card if you want to use the same card on both the Pi 1 and Pi 2 boards.
 
 7) Install the kernel, modules and dtb file on the Raspberry Pi. Connect to your
 Raspberry Pi over SSH and do the following:
