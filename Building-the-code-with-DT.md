@@ -1,16 +1,21 @@
 ![Cirrus Logic Logo](https://github.com/CirrusLogic/wiki-content/blob/master/logos/Cirrus%20Logic%20286.png)
 
-# Building the code for the Element 14 Cirrus audio card
+# Building the code for the Element 14 Cirrus and Wolfson Audio Cards
 
-Last updated : Tuesday, 20 March 2015
+Last updated : Tuesday, 24 March 2015
 
 This tutorial shows how to build a Raspberry PI kernel and install it on to your device. This tutorial assumes that you are building on a Linux machine as building on the Raspberry PI nativily is very slow.
+Hardware platforms tested and supported by these instructions include:
+Raspberry Pi Model B and Wolfson Audio Card
+Raspberry Pi Model B+ and Cirrus Audio Card
+Raspberry Pi Model A+ and Cirrus Audio Card
+Raspberry Pi 2 Model B and Cirrus Audio Card
 
-Note: This has been tested with the lastest updates to Raspian as of the time of writing.
-Download Raspian from [here](http://www.raspberrypi.org/downloads/).
-To install Raspian follow the instructions [here](http://www.raspberrypi.org/documentation/installation/installing-images/README.md).
+Note: This has been tested with the lastest updates to Raspbian as of the time of writing.
+Download Raspbian from [here](http://www.raspberrypi.org/downloads/).
+To install Raspbian follow the instructions [here](http://www.raspberrypi.org/documentation/installation/installing-images/README.md).
 
-1) Download the Raspberry PI cross-compilers:
+1) Download the Raspberry Pi cross-compilers:
 
 ```
 cd ~/bin
@@ -39,7 +44,6 @@ mkdir code
 cd code
 git clone https://github.com/CirrusLogic/rpi-linux.git
 cd rpi-linux
-git checkout -b rpi-3.18.y origin/rpi-3.18.y
 ```
 
 
@@ -61,8 +65,9 @@ ARCH=arm CROSS_COMPILE=${CCPREFIX} make -j <num-cores>
 ARCH=arm CROSS_COMPILE=${CCPREFIX} INSTALL_MOD_PATH=./modules make modules_install
 ```
 Note : Where ```<num-cores>``` is the number of processor cores dedicated to the build
+Note : Both the kernel.img and kernel7.img images can be copied to the same SD card if you want to use the same card on both the Pi 1 and Pi 2 boards.
 
-6) Upload the new kernel, modules and dtb file to the Raspberry PI
+6) Upload the new kernel, modules and dtb file to the Raspberry Pi
 ```
 cd ~/bin/raspberrypi/tools/mkimage
 ./mkknlimg  ~/code/rpi-linux/arch/arm/boot/zImage <kernel_img>
@@ -74,8 +79,8 @@ scp ~/code/rpi-linux/arch/arm/boot/dts/rpi-cirrus-wm5102-overlay.dtb pi@<ip-addr
 ```
 Note : Where ```<kernel_img>``` is ```kernel.img``` for bcm2708, ```kernel7.img``` for bcm2709
 
-7) Install the kernel, modules and dtb file on the Raspberry PI. Connect to your
-Raspberry PI over SSH and do the following:
+7) Install the kernel, modules and dtb file on the Raspberry Pi. Connect to your
+Raspberry Pi over SSH and do the following:
 ```
 cd /
 sudo mv /tmp/<kernel_img> /boot/
@@ -92,12 +97,11 @@ sudo nano /boot/config.txt
 dtoverlay=rpi-cirrus-wm5102-overlay
 ```
 
-9) Dependancies between modules: There are certain modules those should be loaded before loading of other modules.
-Connect to the Raspberry PI over SSH and do the following:
+9) Dependencies between modules: There are certain modules those should be loaded before loading of other modules.
+Connect to the Raspberry Pi over SSH and do the following:
 ```
 sudo nano /etc/modprobe.d/raspi-blacklist.conf
 ```
-Note : create ```raspi-blacklist.conf``` if it is not existed
 
 Add the following lines to the file
 ```
@@ -105,13 +109,25 @@ softdep arizona-spi pre: arizona-ldo1
 softdep spi-bcm2708 pre: fixed
 ```
 
-10) Restart the Raspberry PI
+10) Restart the Raspberry Pi
 ```
 sudo shutdown -r now
 ```
 
-11) When the Raspberry PI reboots connect over SSH and run:
+11) When the Raspberry Pi reboots connect over SSH and run:
 ```
 uname -a
 ```
 This will display the new kernel version.
+
+12) Check the audio card has been enabled succesfully
+```
+aplay -l
+```
+You should then get the following output on the console:
+```
+**** List of PLAYBACK Hardware Devices ****
+card 0: sndrpiwsp [snd_rpi_wsp], device 0: WM5102 AiFi wm5102-aif1-0 []
+  Subdevices: 1/1
+  Subdevice #0: subdevice #0
+```
