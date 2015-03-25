@@ -6,10 +6,11 @@ Last updated : Tuesday, 24 March 2015
 
 This tutorial shows how to build a Raspberry PI kernel and install it on to your device. This tutorial assumes that you are building on a Linux machine as building on the Raspberry PI nativily is very slow.
 Hardware platforms tested and supported by these instructions include:
-Raspberry Pi Model B and Wolfson Audio Card
-Raspberry Pi Model B+ and Cirrus Audio Card
-Raspberry Pi Model A+ and Cirrus Audio Card
-Raspberry Pi 2 Model B and Cirrus Audio Card
+
+- Raspberry Pi Model B and Wolfson Audio Card
+- Raspberry Pi Model B+ and Cirrus Audio Card
+- Raspberry Pi Model A+ and Cirrus Audio Card
+- Raspberry Pi 2 Model B and Cirrus Audio Card
 
 Note: This has been tested with the lastest updates to Raspbian as of the time of writing.
 Download Raspbian from [here](http://www.raspberrypi.org/downloads/).
