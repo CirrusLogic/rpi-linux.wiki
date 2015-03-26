@@ -22,6 +22,7 @@ To install Raspbian follow the instructions [here](http://www.raspberrypi.org/do
 ## Building the code
 
 **All Builds**
+
 1) Download the Raspberry Pi tools and configure environment:
 ```
 cd ~
@@ -33,12 +34,14 @@ git clone --depth=1 https://github.com/raspberrypi/tools
 ```
 
 **Local Build**
+
 Add missing dependencies:
 ```
 sudo apt-get install bc
 ```
 
 **Cross-compile Build**
+
 2) Set CCPREFIX environment variable:
 
 *For 32 bit tools*
@@ -52,6 +55,7 @@ export CCPREFIX=~/bin/raspberrypi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabi
 ${CCPREFIX}gcc -v
 ```
 **All Builds**
+
 3) Download the Cirrus Raspberry PI kernel
 ```
 cd ~
@@ -60,12 +64,14 @@ cd code
 git clone https://github.com/CirrusLogic/rpi-linux.git
 ```
 **All Builds**
+
 4) Build the code
 ```
 cd rpi-linux
 ```
 
 **Local Build**
+
 Configure the kernel. This will use the default config. You may want to [configure your kernel in more detail](http://www.raspberrypi.org/documentation/linux/kernel/configuring.md) or [apply patches from another source](http://www.raspberrypi.org/documentation/linux/kernel/patching.md) to add or remove required functionality.
 *Raspberry Pi 1 default build configuration*
 ```
@@ -97,6 +103,7 @@ Where ```<kernel.img>``` is ```kernel.img``` for Raspberry Pi 1 and ```kernel7.i
 *Note:* that you can put both the Raspberry Pi 1 and 2 images on the same card if you want to use the card across multiple Raspberry Pi platforms. Just run though the build instructions for both types on the same card.
 
 **Cross-compile Build**
+
 Configure the kernel. This will use the default config. You may want to [configure your kernel in more detail](http://www.raspberrypi.org/documentation/linux/kernel/configuring.md) or [apply patches from another source](http://www.raspberrypi.org/documentation/linux/kernel/patching.md) to add or remove required functionality.
 *Raspberry Pi 1 default build configuration*
 ```
@@ -138,9 +145,11 @@ Where ```<kernel.img>``` is ```kernel.img``` for Raspberry Pi 1 and ```kernel7.i
 1) At the console of your Raspberry Pi do the following :
 
 **Local Build**
+
 As the code has been built locally the files have been put in the right place in step 2) of the build instructions above so there is no additional action for this type of build
 
 **Cross-compile Build**
+
 ```
 cd /
 sudo mv /tmp/<kernel_img> /boot/
@@ -150,6 +159,7 @@ rm /tmp/modules.tgz
 ```
 
 **All Builds**
+
 2) Device tree configuration for cirrus audio card
 Open the ```config.txt``` file and add entry for ```dtoverlay```
 
@@ -169,11 +179,13 @@ softdep arizona-spi pre: arizona-ldo1
 softdep spi-bcm2708 pre: fixed
 ```
 **All Builds**
+
 3) Restart the Raspberry Pi
 ```
 sudo shutdown -r now
 ```
 **All Builds**
+
 4) When the Raspberry Pi reboots run
 ```
 uname -a
@@ -181,6 +193,7 @@ uname -a
 This will display the new kernel version
 
 **All Builds**
+
 5) Check the audio card has been enabled successfully
 ```
 aplay -l
