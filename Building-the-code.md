@@ -214,6 +214,6 @@ Download the scripts from github, move them to your home directory and make them
 ```
 cd ~
 git clone --depth 1 https://github.com/CirrusLogic/wiki-content.git
-mv wiki-content/scripts ~/
+mv wiki-content/scripts/* ~/
 chmod +x *.sh
 ```
