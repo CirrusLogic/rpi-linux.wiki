@@ -208,7 +208,7 @@ card 0: sndrpiwsp [snd_rpi_wsp], device 0: WM5102 AiFi wm5102-aif1-0 []
 ** All Builds**
 
 6) Download script files for configuring the card
-Scripts for configuring the audio paths are available and can be downloaded.
+
 ```
 git clone --depth 1 https://github.com/CirrusLogic/wiki-content.git
 mv wiki-content/scripts ~/
