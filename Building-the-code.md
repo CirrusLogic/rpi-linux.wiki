@@ -1,10 +1,13 @@
 ![Cirrus Logic Logo](https://github.com/CirrusLogic/wiki-content/blob/master/logos/Cirrus%20Logic%20286.png)
 
-# Building the code for the Element 14 Cirrus and Wolfson Audio Cards
+# Building and installing the code for the Element 14 Cirrus and Wolfson Audio Cards
 
-Last updated : Tuesday, 24 March 2015
+Last updated : Thursday, 26th March 2015
 
-This tutorial shows how to build a Raspberry PI kernel and install it on to your device. This tutorial assumes that you are building on a Linux machine as building on the Raspberry PI nativily is very slow.
+This tutorial shows how to build a Raspberry PI kernel and install it on to your device. It is based on information that can be found in the [official Raspberry Pi documentation](http://www.raspberrypi.org/documentation/).
+
+The instructions detail the two main methods for building the kernel. You can build locally on a Raspberry Pi or you can cross-compile, which is much quicker, but requires more setup so the local build is recommended unless you are already familar with cross-compiling. Throughout this tutorial the term **Local Build** will refer to specfic instructions for building on the Raspberry Pi, the term **Cross-compile Build** will refer to specfic instruction for building on a Linux based system and the term **All Builds** refers to common instructions. The instructions are designed to work on Debian based systems.
+
 Hardware platforms tested and supported by these instructions include:
 
 - Raspberry Pi Model B and Wolfson Audio Card
@@ -16,72 +19,129 @@ Note: This has been tested with the lastest updates to Raspbian as of the time o
 Download Raspbian from [here](http://www.raspberrypi.org/downloads/).
 To install Raspbian follow the instructions [here](http://www.raspberrypi.org/documentation/installation/installing-images/README.md).
 
-1) Download the Raspberry Pi cross-compilers:
+## Building the code
 
+**All Builds**
+1) Download the Raspberry Pi tools and configure environment:
 ```
+cd ~
+mkdir bin
 cd ~/bin
 mkdir raspberrypi
 cd raspberrypi
-git clone https://github.com/raspberrypi/tools
+git clone --depth=1 https://github.com/raspberrypi/tools
 ```
 
+**Local Build**
+Add missing dependencies:
+```
+sudo apt-get install bc
+```
+
+**Cross-compile Build**
 2) Set CCPREFIX environment variable:
 
-For 32 bit tools
+*For 32 bit tools*
 ```
 export CCPREFIX=~/bin/raspberrypi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian/bin/arm-linux-gnueabihf-
 ${CCPREFIX}gcc -v
 ```
-For 64 bit tools
+*For 64 bit tools*
 ```
 export CCPREFIX=~/bin/raspberrypi/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/bin/arm-linux-gnueabihf-
 ${CCPREFIX}gcc -v
 ```
-
+**All Builds**
 3) Download the Cirrus Raspberry PI kernel
 ```
 cd ~
 mkdir code
 cd code
 git clone https://github.com/CirrusLogic/rpi-linux.git
+```
+**All Builds**
+4) Build the code
+```
 cd rpi-linux
 ```
 
+**Local Build**
+Configure the kernel. This will use the default config. You may want to [configure your kernel in more detail](http://www.raspberrypi.org/documentation/linux/kernel/configuring.md) or [apply patches from another source](http://www.raspberrypi.org/documentation/linux/kernel/patching.md) to add or remove required functionality.
+*Raspberry Pi 1 default build configuration*
+```
+make bcmrpi_defconfig
+```
 
-4) Create a .config file that includes the audio card code.
+*Raspberry Pi 2 default build configuration*
+```
+make bcm2709_defconfig
+```
+Build the kernel; this step takes a **lot** of time...
+```
+make
+make modules
+sudo make modules_install
+```
+**Important!** The Element 14 Cirrus Logic audio driver is a device tree enabled driver which requires a further step to add a valid trailer to the image file. Further information about device tree can be found [here](http://www.raspberrypi.org/documentation/configuration/device-tree.md). If you miss this step the driver will not be loaded.
+```
+cd ~/bin/raspberrypi/tools/mkimage/
+./mkknlimg ~/code/rpi-linux/arch/arm/boot/zImage <kernel.img>
+```
+Now we can copy the kernel image and the device tree overlay file to the boot section
+```
+sudo cp <kernel.img> /boot/<kernel.img>
+sudo cp ~/code/rpi-linux/arch/arm/boot/dts/rpi-cirrus-wm5102-overlay.dtb /boot/overlays/
+```
+Where ```<kernel.img>``` is ```kernel.img``` for Raspberry Pi 1 and ```kernel7.img``` for Raspberry Pi 2.
 
-when the target platform is bcm2708 i.e. Raspberry Pi boards
+*Note:* that you can put both the Raspberry Pi 1 and 2 images on the same card if you want to use the card across multiple Raspberry Pi platforms. Just run though the build instructions for both types on the same card.
+
+
+**Cross-compile Build**
+Configure the kernel. This will use the default config. You may want to [configure your kernel in more detail](http://www.raspberrypi.org/documentation/linux/kernel/configuring.md) or [apply patches from another source](http://www.raspberrypi.org/documentation/linux/kernel/patching.md) to add or remove required functionality.
+*Raspberry Pi 1 default build configuration*
 ```
 make ARCH=arm bcmrpi_defconfig
 ```
-when the target platform is bcm2709 i.e. Raspberry Pi 2 boards
+
+*Raspberry Pi 2 default build configuration*
 ```
 make ARCH=arm bcm2709_defconfig
 ```
-You could be asked a lot of questions but you can answer the default to all of these.
-
-5) Build the kernel and kernel modules
+Build the kernel:
 ```
 ARCH=arm CROSS_COMPILE=${CCPREFIX} make -j <num-cores>
 ARCH=arm CROSS_COMPILE=${CCPREFIX} INSTALL_MOD_PATH=./modules make modules_install
 ```
-Note : Where ```<num-cores>``` is the number of processor cores dedicated to the build
+*Note:* Where ```<num-cores>``` is the number of processor cores dedicated to the build
 
-6) Upload the new kernel, modules and dtb file to the Raspberry Pi
+
+**Important!** The Element 14 Cirrus Logic audio driver is a device tree enabled driver which requires a further step to add a valid trailer to the image file. Further information about device tree can be found [here](http://www.raspberrypi.org/documentation/configuration/device-tree.md). If you miss this step the driver will not be loaded.
 ```
-cd ~/bin/raspberrypi/tools/mkimage
-./mkknlimg  ~/code/rpi-linux/arch/arm/boot/zImage <kernel_img>
-scp <kernel_img> pi@<ip-addr>:/tmp
+cd ~/bin/raspberrypi/tools/mkimage/
+./mkknlimg ~/code/rpi-linux/arch/arm/boot/zImage <kernel.img>
+```
+Now we can copy the code to the Raspberry Pi
+```
+scp <kernel.img> pi@<ip-addr>:/tmp
 cd ~/code/rpi-linux/modules
 tar czf modules.tgz *
 scp modules.tgz pi@<ip-addr>:/tmp
 scp ~/code/rpi-linux/arch/arm/boot/dts/rpi-cirrus-wm5102-overlay.dtb pi@<ip-addr>:/tmp
-```
-Note : Where ```<kernel_img>``` is ```kernel.img``` for bcm2708, ```kernel7.img``` for bcm2709
-Note : Both the kernel.img and kernel7.img images can be copied to the same SD card if you want to use the same card on both the Pi 1 and Pi 2 boards.
 
-7) Install the kernel, modules and dtb file on the Raspberry Pi. Connect to your
-Raspberry Pi over SSH and do the following:
+```
+Where ```<kernel.img>``` is ```kernel.img``` for Raspberry Pi 1 and ```kernel7.img``` for Raspberry Pi 2 and ```<ip-addr>``` is the ip address of your Raspberry Pi.
+
+*Note:* that you can put both the Raspberry Pi 1 and 2 images on the same card if you want to use the card across multiple Raspberry Pi platforms. Just run though the build instructions for both types on the same card.
+
+
+##Install the kernel, modules and dtb file on the Raspberry Pi.
+1) At the console of your Raspberry Pi do the following :
+
+**Local Build**
+As the code has been built locally the files have been put in the right place in step 2) of the build instructions above so there is no additional action for this type of build
+
+**Cross-compile Build**
 ```
 cd /
 sudo mv /tmp/<kernel_img> /boot/
@@ -90,7 +150,8 @@ sudo mv /tmp/rpi-cirrus-wm5102-overlay.dtb /boot/overlays/
 rm /tmp/modules.tgz
 ```
 
-8) Device tree configuration for cirrus audio card
+**All Builds**
+2) Device tree configuration for cirrus audio card
 Open the ```config.txt``` file and add entry for ```dtoverlay```
 
 ```
@@ -98,8 +159,7 @@ sudo nano /boot/config.txt
 dtoverlay=rpi-cirrus-wm5102-overlay
 ```
 
-9) Dependencies between modules: There are certain modules those should be loaded before loading of other modules.
-Connect to the Raspberry Pi over SSH and do the following:
+There are certain modules those should be loaded before loading of other modules.
 ```
 sudo nano /etc/modprobe.d/raspi-blacklist.conf
 ```
@@ -109,19 +169,20 @@ Add the following lines to the file
 softdep arizona-spi pre: arizona-ldo1
 softdep spi-bcm2708 pre: fixed
 ```
-
-10) Restart the Raspberry Pi
+**All Builds**
+3) Restart the Raspberry Pi
 ```
 sudo shutdown -r now
 ```
-
-11) When the Raspberry Pi reboots connect over SSH and run:
+**All Builds**
+4) When the Raspberry Pi reboots run
 ```
 uname -a
 ```
-This will display the new kernel version.
+This will display the new kernel version
 
-12) Check the audio card has been enabled successfully
+**All Builds**
+5) Check the audio card has been enabled successfully
 ```
 aplay -l
 ```
