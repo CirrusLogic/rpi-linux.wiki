@@ -205,7 +205,8 @@ card 0: sndrpiwsp [snd_rpi_wsp], device 0: WM5102 AiFi wm5102-aif1-0 []
   Subdevices: 1/1
   Subdevice #0: subdevice #0
 ```
-** All Builds**
+
+**All Builds**
 
 6) Download script files for configuring the card
 
