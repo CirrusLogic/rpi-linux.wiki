@@ -210,7 +210,10 @@ card 0: sndrpiwsp [snd_rpi_wsp], device 0: WM5102 AiFi wm5102-aif1-0 []
 
 6) Download script files for configuring the card
 
+Download the scripts from github, move them to your home directory and make them executable.
 ```
 git clone --depth 1 https://github.com/CirrusLogic/wiki-content.git
 mv wiki-content/scripts ~/
+cd ~
+chmod +x *.sh
 ```
